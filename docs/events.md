@@ -103,7 +103,7 @@ If the next occurrence can't be posted (channel gone, `Forbidden`), the freshly 
 
 `EventsCog.event_task` runs every 60 s (separate from `bot.py`'s `reminder_task`, which stays operation-only):
 
-1. **Reminders** — `reminder_fired` is set *before* sending, so a failure can't cause a retry storm. DMs go to everyone `_attending()` returns, i.e. every response not flagged `is_decline`; the channel ping adds `mention_role_id` if set.
+1. **Reminders** — `reminder_fired` is set *before* sending, so a failure can't cause a retry storm. DMs go to everyone `_attending()` returns, i.e. every response not flagged `is_decline`; the channel ping mentions those same people and **not** the event's ping roles — `mention_role_id` is for the announcement only.
 2. **Finishing** — events past `event_time + duration` flip to `completed` and their message is re-rendered grey with buttons removed. This step is unaffected by `recurrence_delay_hours`: the message loses its buttons the moment the event ends, whatever the handover delay is.
 3. **Handover** — a **separate** step, `get_events_ready_for_handover()`: a completed, recurring event whose `event_time + duration + recurrence_delay_hours` has passed and whose `handover_fired` is still 0 spawns its next occurrence. `handover_fired` is set *before* spawning, same reasoning as `reminder_fired`, so a failure can't retry the handover every tick; it is also what stops a delayed handover firing twice, since a completed event otherwise satisfies the "past its cutoff" condition on every later tick too. Splitting this from Finishing is what makes the delay possible: without it, completing and handing over were the same step and the next occurrence always went up immediately.
 
