@@ -578,10 +578,9 @@ class EventsCog(commands.Cog):
         if channel is None:
             return
 
+        # Only the people who signed up are pinged here. The event's ping
+        # roles belong to the announcement, not to the reminder.
         mentions = ' '.join(f"<@{row['member_id']}>" for row in attending)
-        role_ping = _mention_text(event)
-        if role_ping:
-            mentions = f"{role_ping} {mentions}".strip()
         try:
             await channel.send(
                 f"⏰ **{event['title']}** starts <t:{start_ts}:R>!\n{mentions}".strip()
