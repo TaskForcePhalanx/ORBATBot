@@ -1604,6 +1604,37 @@ _SERVER: tuple[Topic, ...] = (
         related=('member-log',),
     ),
     Topic(
+        key='onboarding-channels',
+        title='Private onboarding channel per recruit',
+        group='server',
+        audience=ADMIN,
+        where='Web — **📋 Member log → Onboarding channels**',
+        summary='Give every new recruit their own private channel, so '
+                'recruits are never mixed in one conversation.',
+        steps=(
+            'Go to **📋 Member log** and scroll to **Onboarding channels**.',
+            'Pick the **Recruit role** (the one Discord’s onboarding hands out) '
+            'and the **finishing role**, usually Cadet.',
+            'Pick a category and tick the staff roles that should see every '
+            'recruit’s channel.',
+            'Optionally write the first message, then tick **Create a private '
+            'channel for each recruit** and save.',
+        ),
+        notes=(
+            'A channel opens when somebody is *given* the Recruit role, and is '
+            'deleted when they leave, are kicked or banned, or are given the '
+            'finishing role. Nothing is archived.',
+            'Recruits who already hold the Recruit role when you switch it on '
+            'get no channel; only new ones do.',
+            'Needs **Manage Channels** for the bot and the same **Server '
+            'Members Intent** as the join log.',
+            'Placeholders in the first message: `{member}` (pings them), '
+            '`{name}` and `{server}`.',
+        ),
+        page='logs',
+        related=('member-log',),
+    ),
+    Topic(
         key='invite-labels',
         title='Label your invite links',
         group='server',

@@ -111,6 +111,13 @@ class ORBATBot(commands.Bot):
             traceback.print_exc()
 
         try:
+            await self.load_extension('cogs.onboarding')
+            log.info("✅ Loaded cogs.onboarding")
+        except Exception:
+            log.exception("❌ Failed to load cogs.onboarding:")
+            traceback.print_exc()
+
+        try:
             await self.load_extension('cogs.purge')
             log.info("✅ Loaded cogs.purge")
         except Exception:
