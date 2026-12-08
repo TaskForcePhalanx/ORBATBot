@@ -64,6 +64,7 @@ undone in a minute.
 | `cogs/gameroles.py`, `web/roles.py` | [docs/game-roles.md](docs/game-roles.md) |
 | `utils/embeds.py`, `web/embeds.py` | [docs/embeds.md](docs/embeds.md) |
 | `cogs/purge.py` | [docs/purge.md](docs/purge.md) |
+| `cogs/polls.py`, `utils/polls.py` | [docs/polls.md](docs/polls.md) |
 | `utils/modlist.py`, `cogs/modlists.py`, `web/modlists.py` — Launcher presets, the selector, an event's modlist | [docs/modlists.md](docs/modlists.md) |
 | `bot.py` | its startup and its one-process assumptions are below; the operation reminder loop it runs is [docs/slots.md](docs/slots.md#event-reminders) |
 
@@ -102,6 +103,7 @@ cogs/
   onboarding.py         # A private channel per recruit, opened on the Recruit role, deleted on leave/kick/Cadet
   voicelog.py           # Time spent in voice channels, counted in intervals
   purge.py              # /purge — bulk message deletion, by count or back to a date
+  polls.py              # /poll — posts a native Discord poll
   redditfeed.py         # Watches a Reddit user or subreddit and announces new posts
   modlists.py           # Reads Arma Launcher presets posted to a channel into versioned modlists — no commands
   killtracker.py        # Polls the OCAP server and counts new recordings — no commands
