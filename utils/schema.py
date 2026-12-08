@@ -1313,6 +1313,32 @@ async def _v10_kt_mission_excluded(db):
                      "ADD COLUMN IF NOT EXISTS excluded BOOLEAN NOT NULL DEFAULT FALSE")
 
 
+async def _v11_onboarding(db):
+    # Private onboarding channels: one settings row per guild (off until an
+    # admin turns it on) and one row per open channel, so a channel can be
+    # found again after a restart without scanning the guild.
+    await db.execute("""
+        CREATE TABLE IF NOT EXISTS onboarding_settings (
+            guild_id TEXT PRIMARY KEY,
+            enabled BOOLEAN NOT NULL DEFAULT FALSE,
+            recruit_role_id TEXT,
+            done_role_id TEXT,
+            category_id TEXT,
+            staff_role_ids TEXT NOT NULL DEFAULT '',
+            greeting TEXT NOT NULL DEFAULT ''
+        )
+    """)
+    await db.execute("""
+        CREATE TABLE IF NOT EXISTS onboarding_channels (
+            guild_id TEXT NOT NULL,
+            user_id TEXT NOT NULL,
+            channel_id TEXT NOT NULL,
+            created_at TIMESTAMP NOT NULL DEFAULT (NOW() AT TIME ZONE 'UTC'),
+            PRIMARY KEY (guild_id, user_id)
+        )
+    """)
+
+
 MIGRATIONS = [
     Migration(1, 'baseline', _v1_baseline),
     Migration(2, 'guild indexes', _v2_guild_indexes),
@@ -1324,4 +1350,5 @@ MIGRATIONS = [
     Migration(8, 'kill tracker player claims', _v8_kt_player_claims),
     Migration(9, 'kill tracker active duty', _v9_kt_active_duty),
     Migration(10, 'kill tracker excluded missions', _v10_kt_mission_excluded),
+    Migration(11, 'onboarding channels', _v11_onboarding),
 ]

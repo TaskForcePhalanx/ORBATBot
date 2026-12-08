@@ -59,6 +59,7 @@ undone in a minute.
 | `utils/killtracker.py`, `utils/ocap.py`, `cogs/killtracker.py`, `web/killtracker.py`, `dashboard/` | [docs/killtracker.md](docs/killtracker.md) |
 | `utils/reddit.py`, `cogs/redditfeed.py`, `web/reddit.py` | [docs/reddit.md](docs/reddit.md) |
 | `cogs/memberlog.py` — joins, leaves, invites, welcome messages | [docs/memberlog.md](docs/memberlog.md) |
+| `cogs/onboarding.py`, `utils/onboarding.py` — the private channel per recruit | [docs/onboarding.md](docs/onboarding.md) |
 | `cogs/voicelog.py`, `web/voice.py` | [docs/voice.md](docs/voice.md) |
 | `cogs/gameroles.py`, `web/roles.py` | [docs/game-roles.md](docs/game-roles.md) |
 | `utils/embeds.py`, `web/embeds.py` | [docs/embeds.md](docs/embeds.md) |
@@ -98,6 +99,7 @@ cogs/
   gameroles.py          # Self-assignable game roles (Minecraft, DCS, …) + panel
   events.py             # Standalone events with RSVP buttons + reminder loop
   memberlog.py          # Join/leave/kick/ban announcements + invite attribution
+  onboarding.py         # A private channel per recruit, opened on the Recruit role, deleted on leave/kick/Cadet
   voicelog.py           # Time spent in voice channels, counted in intervals
   purge.py              # /purge — bulk message deletion, by count or back to a date
   redditfeed.py         # Watches a Reddit user or subreddit and announces new posts
@@ -506,7 +508,7 @@ A monitor that wants to alert reads the body.
    intervals left open by a crash are closed at their last heartbeat before
    anything new is recorded
 2. Load `cogs.slots`, `cogs.admin`, `cogs.gameroles`, `cogs.events`, `cogs.voicelog`,
-   `cogs.memberlog`, `cogs.purge`, `cogs.redditfeed`, `cogs.campaigns`, `cogs.modlists` and `cogs.killtracker`. Each is wrapped in its own
+   `cogs.memberlog`, `cogs.onboarding`, `cogs.purge`, `cogs.redditfeed`, `cogs.campaigns`, `cogs.modlists` and `cogs.killtracker`. Each is wrapped in its own
    `try`, so one cog failing to import doesn't take the others down
 3. Re-register persistent views:
    - `OrbatRequestButton` and `GameRolePanelView` — one global instance each

@@ -176,7 +176,7 @@ Short how-tos for everything the bot does, one per thing you might want to do. T
 
 **Kill Tracker** — [Rename a mission](#rename-a-mission) · [Manage campaigns](#manage-campaigns) · [See a player’s missions and map them to Discord](#see-a-players-missions-and-map-them-to-discord) · [Link a player’s names](#link-a-players-names) · [Set a player’s unit](#set-a-players-unit) · [Check the longest kills](#check-the-longest-kills) · [Check the biggest multikills](#check-the-biggest-multikills) · [Take over the old sheet and JSON files](#take-over-the-old-sheet-and-json-files)
 
-**Server and members** — [Read Launcher presets from a channel](#read-launcher-presets-from-a-channel) · [Roll back or upload a modlist](#roll-back-or-upload-a-modlist) · [Promote Cadets to Members after enough missions](#promote-cadets-to-members-after-enough-missions) · [Log joins, leaves, kicks and bans](#log-joins-leaves-kicks-and-bans) · [Welcome new members](#welcome-new-members) · [Label your invite links](#label-your-invite-links) · [Track time in voice](#track-time-in-voice) · [Build a rich message](#build-a-rich-message) · [Delete messages in bulk](#delete-messages-in-bulk) · [Choose the channels and the timezone](#choose-the-channels-and-the-timezone) · [Sync, restart and the one-time migration](#sync-restart-and-the-one-time-migration)
+**Server and members** — [Read Launcher presets from a channel](#read-launcher-presets-from-a-channel) · [Roll back or upload a modlist](#roll-back-or-upload-a-modlist) · [Promote Cadets to Members after enough missions](#promote-cadets-to-members-after-enough-missions) · [Log joins, leaves, kicks and bans](#log-joins-leaves-kicks-and-bans) · [Welcome new members](#welcome-new-members) · [Private onboarding channel per recruit](#private-onboarding-channel-per-recruit) · [Label your invite links](#label-your-invite-links) · [Track time in voice](#track-time-in-voice) · [Build a rich message](#build-a-rich-message) · [Delete messages in bulk](#delete-messages-in-bulk) · [Choose the channels and the timezone](#choose-the-channels-and-the-timezone) · [Sync, restart and the one-time migration](#sync-restart-and-the-one-time-migration)
 
 ### Slots and operations
 
@@ -1345,6 +1345,27 @@ Greet somebody who joins, in a public channel, by DM, or both.
 > It does use the same join event, so it needs the same **Server Members Intent** as the join log.
 >
 > A member with DMs closed simply does not get the DM. Nothing fails, and the channel message still goes out.
+
+See also: [Log joins, leaves, kicks and bans](#log-joins-leaves-kicks-and-bans)
+
+#### Private onboarding channel per recruit
+
+**Who:** Admin · **Where:** Web — **📋 Member log → Onboarding channels**
+
+Give every new recruit their own private channel, so recruits are never mixed in one conversation.
+
+1. Go to **📋 Member log** and scroll to **Onboarding channels**.
+2. Pick the **Recruit role** (the one Discord’s onboarding hands out) and the **finishing role**, usually Cadet.
+3. Pick a category and tick the staff roles that should see every recruit’s channel.
+4. Optionally write the first message, then tick **Create a private channel for each recruit** and save.
+
+> A channel opens when somebody is *given* the Recruit role, and is deleted when they leave, are kicked or banned, or are given the finishing role. Nothing is archived.
+>
+> Recruits who already hold the Recruit role when you switch it on get no channel; only new ones do.
+>
+> Needs **Manage Channels** for the bot and the same **Server Members Intent** as the join log.
+>
+> Placeholders in the first message: `{member}` (pings them), `{name}` and `{server}`.
 
 See also: [Log joins, leaves, kicks and bans](#log-joins-leaves-kicks-and-bans)
 
