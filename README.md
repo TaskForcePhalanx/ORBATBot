@@ -138,6 +138,7 @@ Per-player kills, deaths, kill distance, shots and more for every Arma mission, 
 | `/debug-slots [squad]` | Admin | Show the raw slot data the bot reads, whichever roster is in use, for diagnosing missing slots |
 | `/archive-old-approvals` | Admin | One-time migration of pre-existing approved messages into `#approval-archive` |
 | `/purge [amount] [since]` | Manage Messages | Delete messages in the channel it is run in — the last *N*, everything since a date or an age, or both |
+| `/poll <question> <answer1> <answer2> [answer3…10] [hours] [multiple]` | Create Polls | Start a native Discord poll with up to ten answers |
 
 ### Across the whole bot
 
@@ -176,7 +177,7 @@ Short how-tos for everything the bot does, one per thing you might want to do. T
 
 **Kill Tracker** — [Rename a mission](#rename-a-mission) · [Manage campaigns](#manage-campaigns) · [See a player’s missions and map them to Discord](#see-a-players-missions-and-map-them-to-discord) · [Link a player’s names](#link-a-players-names) · [Set a player’s unit](#set-a-players-unit) · [Check the longest kills](#check-the-longest-kills) · [Check the biggest multikills](#check-the-biggest-multikills) · [Take over the old sheet and JSON files](#take-over-the-old-sheet-and-json-files)
 
-**Server and members** — [Read Launcher presets from a channel](#read-launcher-presets-from-a-channel) · [Roll back or upload a modlist](#roll-back-or-upload-a-modlist) · [Promote Cadets to Members after enough missions](#promote-cadets-to-members-after-enough-missions) · [Log joins, leaves, kicks and bans](#log-joins-leaves-kicks-and-bans) · [Welcome new members](#welcome-new-members) · [Label your invite links](#label-your-invite-links) · [Track time in voice](#track-time-in-voice) · [Build a rich message](#build-a-rich-message) · [Delete messages in bulk](#delete-messages-in-bulk) · [Choose the channels and the timezone](#choose-the-channels-and-the-timezone) · [Sync, restart and the one-time migration](#sync-restart-and-the-one-time-migration)
+**Server and members** — [Read Launcher presets from a channel](#read-launcher-presets-from-a-channel) · [Roll back or upload a modlist](#roll-back-or-upload-a-modlist) · [Promote Cadets to Members after enough missions](#promote-cadets-to-members-after-enough-missions) · [Log joins, leaves, kicks and bans](#log-joins-leaves-kicks-and-bans) · [Welcome new members](#welcome-new-members) · [Label your invite links](#label-your-invite-links) · [Track time in voice](#track-time-in-voice) · [Build a rich message](#build-a-rich-message) · [Delete messages in bulk](#delete-messages-in-bulk) · [Start a poll](#start-a-poll) · [Choose the channels and the timezone](#choose-the-channels-and-the-timezone) · [Sync, restart and the one-time migration](#sync-restart-and-the-one-time-migration)
 
 ### Slots and operations
 
@@ -1428,6 +1429,20 @@ Clear the last *N* messages in a channel, everything since a point in time, or b
 > Discord will not bulk-delete anything older than 14 days. Those go one at a time, roughly one a second, capped at 200 per run — the reply says how many were left, and running it again continues where it stopped.
 >
 > Pinned messages are deleted like any other, but the confirmation says how many are in the set.
+
+#### Start a poll
+
+**Who:** Everyone · **Where:** Discord — `/poll`
+
+Ask a question with up to ten answers and let people vote.
+
+1. `/poll question:Which night? answer1:Friday answer2:Saturday` — two answers are the minimum, `answer3` to `answer10` are optional.
+2. `hours:48` sets how long it runs (1–768, default 24).
+3. `multiple:True` lets people pick more than one answer.
+
+> It is one of Discord's own polls, so Discord counts the votes, shows the results and closes it on time.
+>
+> You need the **Create Polls** permission in that channel.
 
 #### Choose the channels and the timezone
 

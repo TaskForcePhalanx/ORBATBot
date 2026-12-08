@@ -1731,6 +1731,26 @@ _SERVER: tuple[Topic, ...] = (
         commands=('/purge',),
     ),
     Topic(
+        key='polls',
+        title='Start a poll',
+        group='server',
+        audience=EVERYONE,
+        where='Discord — `/poll`',
+        summary='Ask a question with up to ten answers and let people vote.',
+        steps=(
+            '`/poll question:Which night? answer1:Friday answer2:Saturday` — two '
+            'answers are the minimum, `answer3` to `answer10` are optional.',
+            '`hours:48` sets how long it runs (1–768, default 24).',
+            '`multiple:True` lets people pick more than one answer.',
+        ),
+        notes=(
+            'It is one of Discord\'s own polls, so Discord counts the votes, '
+            'shows the results and closes it on time.',
+            'You need the **Create Polls** permission in that channel.',
+        ),
+        commands=('/poll',),
+    ),
+    Topic(
         key='channels-and-timezone',
         title='Choose the channels and the timezone',
         group='server',

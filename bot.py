@@ -118,6 +118,13 @@ class ORBATBot(commands.Bot):
             traceback.print_exc()
 
         try:
+            await self.load_extension('cogs.polls')
+            log.info("✅ Loaded cogs.polls")
+        except Exception:
+            log.exception("❌ Failed to load cogs.polls:")
+            traceback.print_exc()
+
+        try:
             await self.load_extension('cogs.redditfeed')
             log.info("✅ Loaded cogs.redditfeed")
         except Exception:
