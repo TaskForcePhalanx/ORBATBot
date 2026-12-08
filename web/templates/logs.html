@@ -127,6 +127,73 @@
   </div>
 </form>
 
+<h2>Onboarding channels</h2>
+<p class="hint">
+  Gives each new recruit a private channel, seen only by them and the staff roles you pick,
+  so recruits are never mixed in one conversation. It opens when someone is <em>given</em>
+  the Recruit role and is deleted when they leave, are kicked or banned, or get the
+  finishing role (Cadet). Members who already hold the Recruit role are left alone.
+</p>
+{% if not member_events %}
+  <div class="flash warn">This needs the Server Members Intent too (see above).</div>
+{% endif %}
+{% if not can_manage_channels %}
+  <div class="flash warn">I don't have <strong>Manage Channels</strong> here, so I can't create or delete them.</div>
+{% endif %}
+<form class="form" method="post" action="/g/{{ guild.id }}/logs/onboarding">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label class="check">
+    <input type="checkbox" name="enabled" value="1" {% if onboarding and onboarding.enabled %}checked{% endif %}>
+    <span>Create a private channel for each recruit</span>
+  </label>
+  {% for name, label in [('recruit_role_id', 'Recruit role (opens the channel)'),
+                         ('done_role_id', 'Finishing role (deletes the channel), e.g. Cadet')] %}
+    <label class="field">
+      <span>{{ label }}</span>
+      <select name="{{ name }}">
+        <option value="">None</option>
+        {% for role in roles %}
+          <option value="{{ role.id }}"
+            {% if onboarding and onboarding[name] and onboarding[name]|int == role.id %}selected{% endif %}>{{ role.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  {% endfor %}
+  <label class="field">
+    <span>Category</span>
+    <select name="category_id">
+      <option value="">No category</option>
+      {% for category in categories %}
+        <option value="{{ category.id }}"
+          {% if onboarding and onboarding.category_id and onboarding.category_id|int == category.id %}selected{% endif %}>{{ category.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <fieldset class="field">
+    <legend>Staff who can see every onboarding channel</legend>
+    <div class="checkgrid">
+      {% for role in roles %}
+        <label class="check">
+          <input type="checkbox" name="staff_role_id" value="{{ role.id }}"
+                 {% if role.id|string in onboarding_staff %}checked{% endif %}>
+          <span>{{ role.name }}</span>
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <label class="field">
+    <span>First message in the channel</span>
+    <textarea name="greeting" rows="3" maxlength="1000"
+              placeholder="{{ onboarding_default }}">{{ (onboarding.greeting if onboarding else None) or '' }}</textarea>
+  </label>
+  <p class="hint">
+    Placeholders: {% for name in onboarding_placeholders %}<code>{{ '{' ~ name ~ '}' }}</code>{% if not loop.last %} · {% endif %}{% endfor %}.
+  </p>
+  <div class="actions">
+    <button class="button primary" type="submit">Save onboarding</button>
+  </div>
+</form>
+
 <h2>Where each invite was published</h2>
 <p class="hint">
   Give a link a label — <em>Steam</em>, <em>Website</em>, <em>Reddit</em> — and every join
