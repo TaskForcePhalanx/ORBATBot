@@ -27,3 +27,8 @@ conversation. Settings live on the Member log page (`web/routes/logs.py`,
   assumption in CLAUDE.md.
 - Tests: `tests/test_onboarding.py` holds the decisions; the Discord side is
   not testable here.
+- **The first message** is the onboarding greeting if one is set, otherwise the
+  Member log's welcome message (`memberlog.render_welcome()`, so `{member_count}`
+  works too), otherwise the welcome default. To greet recruits only in their
+  private channel an admin clears the welcome channel and DM on the Member log
+  page; the two are independent settings.

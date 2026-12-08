@@ -17,6 +17,7 @@ import logging
 import discord
 from discord.ext import commands
 
+from cogs.memberlog import render_welcome
 from utils import database, onboarding
 
 log = logging.getLogger(__name__)
@@ -70,8 +71,15 @@ class OnboardingCog(commands.Cog):
             )
             await database.save_onboarding_channel(
                 str(guild.id), str(member.id), str(channel.id))
-        text = onboarding.render_greeting(
-            settings.get('greeting'), member.mention, member.display_name, guild.name)
+        if (settings.get('greeting') or '').strip():
+            text = onboarding.render_greeting(
+                settings.get('greeting'), member.mention, member.display_name, guild.name)
+        else:
+            # No text of its own: use the Member log's welcome message, so the
+            # greeting an admin already wrote simply moves into this channel.
+            log_settings = await database.get_log_settings(str(guild.id))
+            text = render_welcome(
+                (log_settings.get('welcome_message') if log_settings else '') or '', member)
         await channel.send(text, allowed_mentions=discord.AllowedMentions(
             users=[member], roles=False, everyone=False))
         return channel

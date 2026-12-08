@@ -188,6 +188,8 @@
   </label>
   <p class="hint">
     Placeholders: {% for name in onboarding_placeholders %}<code>{{ '{' ~ name ~ '}' }}</code>{% if not loop.last %} · {% endif %}{% endfor %}.
+    Left empty, the <em>Welcome message</em> above is posted here instead. To greet
+    recruits only in their private channel, clear the welcome channel and the DM tick above.
   </p>
   <div class="actions">
     <button class="button primary" type="submit">Save onboarding</button>
