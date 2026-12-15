@@ -73,6 +73,22 @@ def register(app, d):
             return await roles_page(request, guild_id, context, error=str(e), status=400)
         return redirect(request, f"/g/{guild_id}/roles", 'ok', ' '.join(notes))
 
+    @app.post('/g/{guild_id}/roles/edit')
+    async def edit_game_role(request: Request, guild_id: str):
+        context = await guild_context(request, guild_id)
+        require_admin(context)
+        form = await request.form()
+        auth.check_csrf(context['session'], form.get('csrf'))
+
+        try:
+            notes = await roles_service.edit_role(
+                bot, context['guild'], context['member'], form.get('role_id'),
+                form.get('name'), form.get('emoji'), form.get('description'),
+            )
+        except ValueError as e:
+            return await roles_page(request, guild_id, context, error=str(e), status=400)
+        return redirect(request, f"/g/{guild_id}/roles", 'ok', ' '.join(notes))
+
     @app.post('/g/{guild_id}/roles/remove')
     async def remove_game_role(request: Request, guild_id: str):
         context = await guild_context(request, guild_id)

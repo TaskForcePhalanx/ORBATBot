@@ -92,6 +92,31 @@
               {% if not entry.role.mentionable %}
                 <div class="muted">Not mentionable — nobody can ping it.</div>
               {% endif %}
+              <details class="roleedit">
+                <summary>Edit</summary>
+                <form class="form" method="post" action="/g/{{ guild.id }}/roles/edit">
+                  <input type="hidden" name="csrf" value="{{ csrf }}">
+                  <input type="hidden" name="role_id" value="{{ entry.role.id }}">
+                  <div class="row">
+                    <label class="field">
+                      <span>Name</span>
+                      <input name="name" required maxlength="100" value="{{ entry.row.name }}">
+                      <span class="hint">Renames the Discord role as well.</span>
+                    </label>
+                    <label class="field">
+                      <span>Emoji</span>
+                      <input name="emoji" maxlength="32" value="{{ entry.row.emoji or '' }}">
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span>Description</span>
+                    <input name="description" maxlength="100" value="{{ entry.row.description or '' }}">
+                  </label>
+                  <div class="actions">
+                    <button class="button primary" type="submit">Save</button>
+                  </div>
+                </form>
+              </details>
             </td>
             <td class="rowactions">
               <form method="post" action="/g/{{ guild.id }}/roles/remove">

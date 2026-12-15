@@ -1579,3 +1579,7 @@ body.tm-focused { overflow: hidden; }
   .calcell { min-height: 56px; }
   .calevent { font-size: 11px; }
 }
+
+.roleedit { margin-top: 6px; }
+.roleedit summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.roleedit .form { margin-top: 8px; }

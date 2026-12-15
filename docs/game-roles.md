@@ -18,6 +18,8 @@ Roles the bot creates are created with `discord.Permissions.none()` and `mention
 **`/game-role-add <name> [emoji] [description]`** (Admin)
 Creates a permission-free, mentionable role named `name` and registers it. If a role with that **exact name** already exists it is reused instead of duplicated, after passing `_role_rejection()`. Re-running with the same name updates the emoji/description in place. Capped at 25 roles per guild (Discord's select-menu limit). Refreshes the panel.
 
+**Editing on the web** (`web/roles.py edit_role`, the **Edit** fold-out on each row of the admin list): rename a role and change its emoji or description. A rename also renames the Discord role, so the picker, panel and @mentions agree; a name already used by another game role is refused. There is no slash command for this — `/game-role-add` with the same name only updates the emoji and description.
+
 **`/game-role-remove <role> [delete_role]`** (Admin)
 Unregisters the role. By default the Discord role survives and members keep it; `delete_role: True` deletes it outright. Refreshes the panel.
 
