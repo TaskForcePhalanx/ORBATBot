@@ -149,6 +149,56 @@ async def add_role(bot: commands.Bot, guild: discord.Guild, actor: discord.Membe
     return notes
 
 
+async def edit_role(bot: commands.Bot, guild: discord.Guild, actor: discord.Member,
+                    role_id: str, name: str, emoji: str, description: str) -> list:
+    """Rename a game role and change its emoji or description.
+
+    The Discord role is renamed too, so the picker, the panel and @mentions all
+    agree. Nothing else about the role is touched.
+    """
+    if not (role_id or '').isdigit():
+        raise ValueError("That isn't a role I know.")
+    name = (name or '').strip()
+    if not name:
+        raise ValueError("Give the role a name.")
+    if len(name) > MAX_ROLE_NAME:
+        raise ValueError(f"Role names can be at most {MAX_ROLE_NAME} characters.")
+
+    existing = await _resolve_game_roles(guild)
+    entry = discord.utils.find(lambda e: str(e[1].id) == role_id, existing)
+    if entry is None:
+        raise ValueError("That role isn't registered as a game role.")
+    _, role = entry
+    if any(r.id != role.id and r.name == name for _, r in existing):
+        raise ValueError(f"There is already a game role called {name}.")
+
+    try:
+        emoji_str = _parse_emoji(bot, emoji) if (emoji or '').strip() else None
+    except ValueError as e:
+        raise ValueError(_plain(str(e)))
+
+    notes = []
+    if role.name != name:
+        _needs_manage_roles(guild)
+        try:
+            await role.edit(name=name, reason=f'Game role renamed by {actor} from the web UI')
+        except discord.Forbidden:
+            raise ValueError(
+                "Discord wouldn't let me rename that role — check that I have Manage Roles "
+                "and that my role sits above it."
+            )
+        except discord.HTTPException as e:
+            raise ValueError(f"Could not rename the role: {e}")
+        notes.append(f"Renamed the Discord role to {name}.")
+
+    await database.add_game_role(
+        str(guild.id), str(role.id), name, emoji_str,
+        (description or '').strip()[:MAX_DESCRIPTION] or None,
+    )
+    await _update_game_role_panel(bot, guild)
+    return [f"Saved {name}."] + notes
+
+
 async def remove_role(bot: commands.Bot, guild: discord.Guild, actor: discord.Member,
                       role_id: str, delete_role: bool) -> list:
     """Unregister a game role, optionally deleting the Discord role with it."""
